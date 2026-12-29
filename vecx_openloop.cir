@@ -1,0 +1,33 @@
+* VecX 1 kW Orbital Compute Blade - Open-Loop Electro-Thermal Plant
+* Scale: 1 A = 1 W | 1 V = 1 K | Time = seconds
+* Nodes: Tj = Silicon Die, Tdram = Cold Plate/DRAM, Trad = Radiator, Tsink = Orbital Sink
+
+* --- External Stimulus from Python PWL files ---
+I_load 0 Tj PWL FILE="vecx_p_load.pwl"
+V_sink Tsink 0 PWL FILE="vecx_t_sink.pwl"
+
+* --- 3-Stage Cauer Thermal RC Network ---
+* Fast die-to-DRAM (tau_j = 0.011 * 2.0 = 22 ms)
+R_j_dram   Tj    Tdram 0.011
+C_j        Tj    0     2.0
+
+* Cold plate / DRAM to radiator (tau_dram = 0.015 * 120 = 1.8 s)
+R_dram_rad Tdram Trad  0.015
+C_dram     Tdram 0     120.0
+
+* Slow aluminum radiator (4.13 kg * 900 J/kg-K)
+C_rad      Trad  0     3717.0
+
+* --- Nonlinear Radiative Heat Sink (eps*sigma*A_eff = 0.90*5.67037e-8*1.708) ---
+G_rad Trad 0 VALUE={8.7165e-8 * (PWR(V(Trad),4) - PWR(V(Tsink),4))}
+
+* --- Initial Conditions (Steady-State at P = 1000 W, Tsink = 217.36 K) ---
+.ic V(Tj)=368.15 V(Tdram)=357.15 V(Trad)=342.15
+
+* --- Transient Simulation: 0 to 10 s, max step 5 ms ---
+.tran 1m 10 0 5m UIC
+
+* --- Save Key Node Voltages (Kelvin) & Heat Flux ---
+.save V(Tj) V(Tdram) V(Trad) V(Tsink) I(G_rad)
+
+.end
