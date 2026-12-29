@@ -1,9 +1,5 @@
 # VecX Electro-Thermal Control Loop (v2.0)
 
-[https://img.shields.io/badge/Simulator-InfineonSpiceDE%20(TITAN]-0A8276?style=flat-square)
-[https://img.shields.io/badge/Stimulus-Python%20PWL-3776AB?style=flat-square]
-[https://img.shields.io/badge/Verification-0%20Errors%20%7C%20v2.0-success?style=flat-square]
-
 Closed-loop **electro-thermal SPICE co-simulation** for a **1 kW orbital compute blade** (1/10th slice of a 10 kW **VecX** dawn-dusk SSO orbital data center node), built and verified in **InfineonSpiceDE (TITAN engine)** with Python stimulus generation.
 
 High-density AI inference bursts spike silicon die power within milliseconds—orders of magnitude faster than passive spacecraft radiators can respond. This design couples a **3-stage Cauer thermal RC network** and **nonlinear T⁴ radiative sink** directly to a physical **PT1000 sensor divider → threshold comparator → 5-pin electro-thermal NMOS (X0) → 28 V inductive cooling-pump driver** with active liquid-cooling feedback and dynamic power throttling.
